@@ -1,0 +1,54 @@
+{
+	"menu_id" : "menu_altk_useitem",
+	"parent_menu_id" : "menu_altk_main",
+	"title" : "menu_altk_useitem_title",
+	"description" : "menu_altk_useitem_desc",
+	"items" : [
+		{
+			"type" : "toggle",
+			"id" : "menu_altk_placedeployable_use_modifier",
+			"title" : "menu_altk_placedeployable_use_modifier_title",
+			"description" : "menu_altk_placedeployable_use_modifier_desc",
+			"callback" : "callback_altk_placedeployable_use_modifier",
+			"value" : "placedeployable_use_modifier"
+		},
+		{
+			"type" : "keybind",
+			"id" : "altk_keybind_placedeployable",
+			"title" : "menu_altk_keybind_placedeployable_title",
+			"description" : "menu_altk_keybind_placedeployable_desc",
+			"keybind_id" : "keybind_altk_placedeployable",
+			"run_in_menu" : false,
+			"run_in_game" : true,
+			"DISABLED_func" : "aaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		{
+			"type" : "divider",
+			"id" : "div_altk_placedeployable",
+			"size" : 6
+		},
+		{
+			"type" : "toggle",
+			"id" : "menu_altk_throwbag_use_modifier",
+			"title" : "menu_altk_throwbag_use_modifier_title",
+			"description" : "menu_altk_throwbag_use_modifier_desc",
+			"callback" : "callback_altk_throwbag_use_modifier",
+			"value" : "throwbag_use_modifier"
+		},
+		{
+			"type" : "keybind",
+			"id" : "altk_keybind_throwbag",
+			"title" : "menu_altk_keybind_throwbag_title",
+			"description" : "menu_altk_keybind_throwbag_desc",
+			"keybind_id" : "keybind_altk_throwbag",
+			"run_in_menu" : false,
+			"run_in_game" : true,
+			"DISABLED_func" : "aaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		{
+			"type" : "divider",
+			"id" : "div_altk_throwbag",
+			"size" : 6
+		}
+	]
+}

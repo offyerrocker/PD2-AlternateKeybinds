@@ -1,0 +1,100 @@
+{
+	"menu_id" : "menu_altk_interact",
+	"parent_menu_id" : "menu_altk_main",
+	"title" : "menu_altk_interact_title",
+	"description" : "menu_altk_interact_desc",
+	"istems" : [
+		{
+			"type" : "toggle",
+			"id" : "menu_altk_interact_use_modifier",
+			"title" : "menu_altk_interact_use_modifier_title",
+			"description" : "menu_altk_interact_use_modifier_desc",
+			"callback" : "callback_altk_interact_use_modifier",
+			"value" : "interact_use_modifier"
+		},
+		{
+			"type" : "keybind",
+			"id" : "altk_keybind_interact",
+			"title" : "menu_altk_keybind_interact_title",
+			"description" : "menu_altk_keybind_interact_desc",
+			"keybind_id" : "keybind_altk_interact",
+			"run_in_menu" : false,
+			"run_in_game" : true,
+			"DISABLED_func" : "aaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		{
+			"type" : "divider",
+			"id" : "div_altk_interact",
+			"size" : 6
+		},
+		{
+			"type" : "toggle",
+			"id" : "menu_altk_intimidate_use_modifier",
+			"title" : "menu_altk_intimidate_use_modifier_title",
+			"description" : "menu_altk_intimidate_use_modifier_desc",
+			"callback" : "callback_altk_intimidate_use_modifier",
+			"value" : "intimidate_use_modifier"
+		},
+		{
+			"type" : "keybind",
+			"id" : "altk_keybind_intimidate",
+			"title" : "menu_altk_keybind_intimidate_title",
+			"description" : "menu_altk_keybind_intimidate_desc",
+			"keybind_id" : "keybind_altk_intimidate",
+			"run_in_menu" : false,
+			"run_in_game" : true,
+			"DISABLED_func" : "aaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		{
+			"type" : "divider",
+			"id" : "div_altk_intimidate",
+			"size" : 6
+		},
+		{
+			"type" : "divider",
+			"id" : "div_altk_mark",
+			"size" : 6
+		},
+		{
+			"type" : "toggle",
+			"id" : "menu_altk_call_use_modifier",
+			"title" : "menu_altk_call_use_modifier_title",
+			"description" : "menu_altk_call_use_modifier_desc",
+			"callback" : "callback_altk_call_use_modifier",
+			"value" : "call_use_modifier"
+		},
+		{
+			"type" : "keybind",
+			"id" : "altk_keybind_call",
+			"title" : "menu_altk_keybind_call_title",
+			"description" : "menu_altk_keybind_call_desc",
+			"keybind_id" : "keybind_altk_call",
+			"run_in_menu" : false,
+			"run_in_game" : true,
+			"DISABLED_func" : "aaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		{
+			"type" : "divider",
+			"id" : "div_altk_call",
+			"size" : 6
+		},
+		{
+			"type" : "toggle",
+			"id" : "menu_altk_mark_use_modifier",
+			"title" : "menu_altk_mark_use_modifier_title",
+			"description" : "menu_altk_mark_use_modifier_desc",
+			"callback" : "callback_altk_mark_use_modifier",
+			"value" : "mark_use_modifier"
+		},
+		{
+			"type" : "keybind",
+			"id" : "altk_keybind_mark",
+			"title" : "menu_altk_keybind_mark_title",
+			"description" : "menu_altk_keybind_mark_desc",
+			"keybind_id" : "keybind_altk_mark",
+			"run_in_menu" : false,
+			"run_in_game" : true,
+			"DISABLED_func" : "aaaaaaaaaaaaaaaaaaaaaaaa"
+		}
+	]
+}
