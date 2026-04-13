@@ -705,21 +705,49 @@ function MoreSeparateKeybinds:GetRedirect(state,t,voice_type,plural,prime_target
 	end
 end
 
-function MoreSeparateKeybinds:ToggleGadget(player_state,weapon_base,sub_type,single_only)
-	for _,part_id in pairs(managers.weapon_factory:get_parts_from_weapon_by_type_or_perk("gadget", weapon_base._factory_id, weapon_base._blueprint)) do 
-		local part_data = tweak_data.weapon.factory.parts[part_id]
-		if part_data.sub_type == sub_type then 
-			local gadget = weapon_base._parts[part_id]
-			local gadget_base = gadget and gadget.unit and gadget.unit:base()
-			if gadget_base then 
-				gadget_base:set_state(not gadget_base:is_on(),weapon_base._sound_fire,nil)
-			end
-			if single_only then 
-				break
-			end
+function MoreSeparateKeybinds:ToggleGadget(player_state,weapon_base,sub_type,mode)
+	local gadgets = {}
+	
+	for _,part_id in ipairs(managers.weapon_factory:get_parts_from_weapon_by_type_or_perk("gadget", weapon_base._factory_id, weapon_base._blueprint)) do 
+		
+		--local part_data = tweak_data.weapon.factory.parts[part_id]
+		-- the weaponfactory part tweakdata doesn't account for gadgets whose functionality is a bonus perk of a non-gadget part-
+		-- eg. MP5/Compact-5's Enlightened Foregrip, Gruber-Kurz/Walther PPK's Laser Foregrip or whatever it's called
+			
+		local gadget = weapon_base._parts[part_id]
+		local gadget_base = gadget and gadget.unit and gadget.unit:base()
+		if gadget_base and gadget_base.GADGET_TYPE == sub_type then
+			table.insert(gadgets,#gadgets+1,gadget_base)
+			-- no need to sort gadgets since get_parts_from_weapon_by_type_or_perk() is ordered
 		end
 	end
+	local num_gadgets = #gadgets
+	if num_gadgets > 0 then
+		
+		if mode == 2 then -- (monolithic)
+			-- toggle all on/off at once
+			
+			local state = ((weapon_base._ALTK_GADGETS_STATE or 0) + 1) % 2 -- = not gadget_base:is_on()
+			weapon_base._ALTK_GADGETS_STATE = state
+			
+			for i,gadget_base in pairs(gadgets) do 
+				gadget_base:set_state(state == 1,weapon_base._sound_fire,nil)
+			end
+		else --if mode == 1 (cycle)
+			-- cycle through all gadgets of this type (like normal toggle-gadget button)
+			
+			local num_states = 2^num_gadgets
+			local state = ((weapon_base._ALTK_GADGETS_STATE or 0) + 1) % num_states
+			weapon_base._ALTK_GADGETS_STATE = state
+			
+			for i,gadget_base in pairs(gadgets) do 
+				gadget_base:set_state(bit.band(i,state) ~= 0,weapon_base._sound_fire,nil)
+			end
+		end
+		
+	end
 end
+
 function MoreSeparateKeybinds:LoadSettings()
 	local file = io.open(self._settings_path, "r")
 	if file then
